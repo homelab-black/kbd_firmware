@@ -113,3 +113,19 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
   [3] = { ENCODER_CCW_CW(RGB_MOD, RGB_RMOD), ENCODER_CCW_CW(RGB_HUI, RGB_HUD), ENCODER_CCW_CW(RGB_VAI, RGB_VAD), ENCODER_CCW_CW(RGB_SAI, RGB_SAD), },
 };
 #endif
+
+// Notify Windows when the active layer changes.
+layer_state_t layer_state_set_user(layer_state_t state) {
+    static uint8_t last_notified_layer = 0;
+
+    if (is_keyboard_master()) {
+        uint8_t layer = get_highest_layer(state);
+
+        if (layer < 6 && layer != last_notified_layer) {
+            last_notified_layer = layer;
+            tap_code16(KC_F24 - layer);
+        }
+    }
+
+    return state;
+}

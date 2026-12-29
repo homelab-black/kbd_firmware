@@ -4,3 +4,4 @@
 [submodule "src/vial-kb/vial-qmk"]
 	path = src/vial-kb/vial-qmk
 	url = https://github.com/homelab-black/vial-qmk.git
+	branch = custom-openrgb
